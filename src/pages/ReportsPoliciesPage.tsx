@@ -2,6 +2,12 @@ import { motion } from 'motion/react';
 import { FileText, ArrowRight, ShieldCheck } from 'lucide-react';
 
 export default function ReportsPoliciesPage() {
+  const reports: { label: string; filename: string }[] = [
+    { label: '2026 Annual Report',    filename: 'annual-report-2026.pdf' },
+    { label: '2026 Financial Report', filename: 'financial-report-2026.pdf' },
+    { label: '2025 Annual Report',    filename: 'annual-report-2025.pdf' },
+  ];
+
   const policies: { label: string; filename: string }[] = [
     { label: 'Foresight Conflict of Interest Policy',                        filename: 'foresight-conflict-of-interest-policy.pdf' },
     { label: 'Foresight Complaints Policy',                                  filename: 'foresight-complaints-policy.pdf' },
@@ -41,17 +47,17 @@ export default function ReportsPoliciesPage() {
         </div>
 
         <div className="space-y-16 md:space-y-24">
-          {/* SECTION 1: Annual Reports */}
+          {/* SECTION 1: Annual & Financial Reports */}
           <section id="annual-reports">
-            <h2 className="text-xl md:text-2xl font-display font-extrabold text-gray-900 mb-4 tracking-tight">Annual Reports</h2>
+            <h2 className="text-xl md:text-2xl font-display font-extrabold text-gray-900 mb-4 tracking-tight">Annual & Financial Reports</h2>
             <p className="text-base md:text-lg text-gray-500 font-display font-medium leading-relaxed mb-8 md:mb-10 max-w-3xl">
-              Explore our annual reports to see how your support is making a measurable impact.
+              Explore our annual and financial reports to see how your support is making a measurable impact.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[2025, 2024].map((year) => (
+              {reports.map((report) => (
                 <a
-                  key={year}
-                  href={`/media/documents/annual-report-${year}.pdf`}
+                  key={report.filename}
+                  href={`/media/documents/${report.filename}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-6 bg-white rounded-3xl border border-gray-100 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-all cursor-pointer hover:shadow-xl"
@@ -61,7 +67,7 @@ export default function ReportsPoliciesPage() {
                       <FileText className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="text-xl font-display font-extrabold text-gray-900">{year} Annual Report</h4>
+                      <h4 className="text-xl font-display font-extrabold text-gray-900">{report.label}</h4>
                       <p className="text-xs text-gray-400 font-display font-black uppercase tracking-widest mt-1">View PDF</p>
                     </div>
                   </div>
